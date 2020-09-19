@@ -6,16 +6,6 @@ You can download [**OpenSSL**](https://www.openssl.org/source/) on:
 
 #
 
-### Build
-
-```
-cd <projectDirecoty>
-qmake QSimpleCrypto.pro 
-make
-```
-
-#
-
 ### More information about classes: 
 * AEAD
 * QBlockCipher

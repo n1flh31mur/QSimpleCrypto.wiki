@@ -1,0 +1,1 @@
+To get started, you need to add **OpenSSL** library to your project, without it, library won't work.

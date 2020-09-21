@@ -7,7 +7,7 @@ You can download [**OpenSSL**](https://www.openssl.org/source/) on:
 #
 
 ### More information about classes: 
-* QAEAD
+* [QAEAD](https://github.com/bru74lw1z4rd/QSimpleCrypto/wiki/QAEAD)
 * QBlockCipher
 * QRSA
 * QX509

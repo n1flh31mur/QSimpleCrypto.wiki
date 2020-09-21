@@ -17,3 +17,35 @@ int main() {
 ```
 
 ### Detailed Description
+
+```cpp
+QByteArray QSimpleCrypto::QBlockCipher::encryptAesBlockCipher(QByteArray data, QByteArray key, QByteArray iv, QByteArray password, QByteArray salt, const int& rounds, const EVP_CIPHER* cipher, const EVP_MD* md)
+```
+
+* ** ** -
+* ** ** -
+* ** ** -
+* ** ** -
+* ** ** - 
+* ** ** -
+* ** ** -
+* ** ** -
+
+Returns encrypted data
+
+#
+
+```cpp
+QByteArray QSimpleCrypto::QBlockCipher::decryptAesBlockCipher(QByteArray data, QByteArray key, QByteArray iv, QByteArray password, QByteArray salt, const int& rounds, const EVP_CIPHER* cipher, const EVP_MD* md)
+```
+
+* ** ** -
+* ** ** -
+* ** ** -
+* ** ** -
+* ** ** - 
+* ** ** -
+* ** ** -
+* ** ** -
+
+Returns decrypted data

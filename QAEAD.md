@@ -26,7 +26,7 @@ QByteArray encryptAesGcm(QByteArray data, QByteArray key, QByteArray iv, QByteAr
 * **iv** - Initialization vector
 * **tag** - Authorization tag
 * **aad** - Additional authenticated data. Must be **nullptr**, if not used
-* **cipher** - Can be used with OpenSSL EVP_CIPHER (gcm) - 128, 192, 256. Example: EVP_aes_256_gcm()
+* **cipher** - Can be used with **OpenSSL EVP_CIPHER (gcm) - 128, 192, 256**. Example: **EVP_aes_256_gcm()**
 
 Returns encrypted data
 
@@ -40,7 +40,7 @@ QByteArray decryptAesGcm(QByteArray data, QByteArray key, QByteArray iv, QByteAr
 * **iv** - Initialization vector
 * **tag** - Authorization tag
 * **aad** - Additional authenticated data. Must be **nullptr**, if not used
-* **cipher** - Can be used with OpenSSL EVP_CIPHER (gcm) - 128, 192, 256. Example: EVP_aes_256_gcm()
+* **cipher** - Can be used with **OpenSSL EVP_CIPHER (gcm) - 128, 192, 256**. Example: **EVP_aes_256_gcm()**
 
 Returns decrypted data
 
@@ -55,7 +55,7 @@ QByteArray encryptAesCcm(QByteArray data, QByteArray key, QByteArray iv, QByteAr
 * **iv** - Initialization vector [(7 bytes)](https://wiki.openssl.org/index.php/EVP_Authenticated_Encryption_and_Decryption)
 * **tag** - Authorization tag [(12 bytes)](https://wiki.openssl.org/index.php/EVP_Authenticated_Encryption_and_Decryption)
 * **aad** - Additional authenticated data. Must be nullptr, if not used
-* **cipher** - Can be used with OpenSSL EVP_CIPHER (ccm) - 128, 192, 256. Example: EVP_aes_256_ccm()
+* **cipher** - Can be used with **OpenSSL EVP_CIPHER (ccm) - 128, 192, 256**. Example: **EVP_aes_256_ccm()**
 
 Returns encrypted data
 
@@ -70,6 +70,6 @@ QByteArray decryptAesCcm(QByteArray data, QByteArray key, QByteArray iv, QByteAr
 * **iv** - Initialization vector [(7 bytes)](https://wiki.openssl.org/index.php/EVP_Authenticated_Encryption_and_Decryption)
 * **tag** - Authorization tag [(12 bytes)](https://wiki.openssl.org/index.php/EVP_Authenticated_Encryption_and_Decryption)
 * **aad** - Additional authenticated data. Must be nullptr, if not used
-* **cipher** - Can be used with OpenSSL EVP_CIPHER (ccm) - 128, 192, 256. Example: EVP_aes_256_ccm()
+* **cipher** - Can be used with **OpenSSL EVP_CIPHER (ccm) - 128, 192, 256**. Example: **EVP_aes_256_ccm()**
 
 Returns decrypted data

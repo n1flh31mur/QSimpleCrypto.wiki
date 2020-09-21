@@ -46,11 +46,62 @@ void savePublicKey(RSA *rsa, const QByteArray& publicKeyFileName)
 * **rsa** - **OpenSSL RSA** structure 
 * **publicKeyFileName** - Public key file name
 
+#
+
 ```cpp
-void QSimpleCrypto::QRSA::savePrivateKey(RSA* rsa, const QByteArray& privateKeyFileName, QByteArray password, const EVP_CIPHER* cipher)
+void savePrivateKey(RSA* rsa, const QByteArray& privateKeyFileName, QByteArray password, const EVP_CIPHER* cipher)
 ```
 
 * **rsa** - **OpenSSL RSA**
 * **privateKeyFileName** - Private key file name
 * **password** - Private key password
 * **cipher** - Can be used with **OpenSSL EVP_CIPHER (ecb, cbc, cfb, ofb, ctr) - 128, 192, 256**. Example: **EVP_aes_256_cbc()**
+
+#
+
+```cpp
+EVP_PKEY* getPublicKeyFromFile(const QByteArray& filePath)
+```
+
+* **filePath** - File path to public key file
+
+Returns **OpenSSL EVP_PKEY structure**.
+Returned value must be cleaned up with **'EVP_PKEY_free()'** to avoid memory leak.
+
+#
+
+```cpp
+EVP_PKEY* getPrivateKeyFromFile(const QByteArray& filePath, const QByteArray& password = "")
+```
+
+* **filePath** - File path to private key file
+* **password** - Private key password
+
+Returns **OpenSSL EVP_PKEY structure**.
+Returned value must be cleaned up with **'EVP_PKEY_free()'** to avoid memory leak.
+
+#
+
+```cpp
+QByteArray encrypt(QByteArray plainText, RSA* rsa, const int& encryptType = PUBLIC_ENCRYPT, const int& padding = RSA_PKCS1_PADDING)
+```
+
+* **plainText** - Text that must be encrypted
+* **rsa** - **OpenSSL RSA** structure
+* **encryptType** - Public or private encrypt type. **(PUBLIC_ENCRYPT, PRIVATE_ENCRYPT)**
+* **padding** - **OpenSSL RSA padding** can be used with: **'RSA_PKCS1_PADDING'**, **'RSA_NO_PADDING'** and etc
+
+Returns encrypted data.
+
+#
+
+```cpp
+QByteArray decrypt(QByteArray cipherText, RSA* rsa, const int& decryptType = PRIVATE_DECRYPT, const int& padding = RSA_PKCS1_PADDING)
+```
+
+* **cipherText** - Text that must be decrypted
+* **rsa** - **OpenSSL RSA** structure
+* **decryptType** - Public or private decrypt type. **(PUBLIC_DECRYPT, PRIVATE_DECRYPT)**
+* **padding** - **OpenSSL RSA padding** can be used with: **'RSA_PKCS1_PADDING'**, **'RSA_NO_PADDING'** and etc
+
+Returns decrypted data.

@@ -28,7 +28,7 @@ QByteArray QSimpleCrypto::QBlockCipher::encryptAesBlockCipher(QByteArray data, Q
 * **password** - Encryption password
 * **salt** - Random delta
 * **rounds** - Transformation rounds 
-* **cipher** - Can be used with OpenSSL EVP_CIPHER (ecb, cbc, cfb, ofb, ctr) - 128, 192, 256. Example: EVP_aes_256_cbc()
+* **cipher** - Can be used with **OpenSSL EVP_CIPHER (ecb, cbc, cfb, ofb, ctr) - 128, 192, 256**. Example: **EVP_aes_256_cbc()**
 * **md** - Hash algroitm (OpenSSL EVP_MD). Example: EVP_sha512()
 
 Returns encrypted data
@@ -45,7 +45,7 @@ QByteArray QSimpleCrypto::QBlockCipher::decryptAesBlockCipher(QByteArray data, Q
 * **password** - Decryption password
 * **salt** - Random delta
 * **rounds** - Transformation rounds 
-* **cipher** - Can be used with OpenSSL EVP_CIPHER (ecb, cbc, cfb, ofb, ctr) - 128, 192, 256. Example: EVP_aes_256_cbc()
+* **cipher** - Can be used with **OpenSSL EVP_CIPHER (ecb, cbc, cfb, ofb, ctr) - 128, 192, 256**. Example: **EVP_aes_256_cbc()**
 * **md** - Hash algroitm (OpenSSL EVP_MD). Example: EVP_sha512()
 
 Returns decrypted data

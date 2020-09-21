@@ -20,9 +20,10 @@ int main() {
 ### Detailed Description
 
 ```cpp
-QByteArray encryptAesGcm(QByteArray data, QByteArray iv, QByteArray* tag, QByteArray aad = "", const EVP_CIPHER* cipher = EVP_aes_256_gcm());
+QByteArray encryptAesGcm(QByteArray data, QByteArray key, QByteArray iv, QByteArray* tag, QByteArray aad = "", const EVP_CIPHER* cipher = EVP_aes_256_gcm());
 ```
 * **data** - Data that will be encrypted
+* **key** - AES key
 * **iv** - Initialization vector
 * **tag** - Authorization tag
 * **aad** - Additional authenticated data. Must be **nullptr**, if not used
@@ -33,15 +34,16 @@ Returns encrypted data
 #
 
 ```cpp
-QByteArray decryptAesGcm(QByteArray data, QByteArray iv, QByteArray* tag, QByteArray aad = "", const EVP_CIPHER* cipher = EVP_aes_256_gcm());
+QByteArray decryptAesGcm(QByteArray data, QByteArray key, QByteArray iv, QByteArray* tag, QByteArray aad = "", const EVP_CIPHER* cipher = EVP_aes_256_gcm());
 ```
 * **data** - Data that will be decrypted
+* **key** - AES key
 * **iv** - Initialization vector
 * **tag** - Authorization tag
 * **aad** - Additional authenticated data. Must be **nullptr**, if not used
 * **cipher** - Can be used with OpenSSL EVP_CIPHER (gcm) - 128, 192, 256. Example: EVP_aes_256_gcm()
 
-Returns decypted data
+Returns decrypted data
 
 #
 
@@ -50,6 +52,7 @@ QByteArray encryptAesCcm(QByteArray data, QByteArray key, QByteArray iv, QByteAr
 ```
 
 * **data** - Data that will be encrypted
+* **key** - AES key
 * **iv** - Initialization vector [(7 bytes)](https://wiki.openssl.org/index.php/EVP_Authenticated_Encryption_and_Decryption)
 * **tag** - Authorization tag [(12 bytes)](https://wiki.openssl.org/index.php/EVP_Authenticated_Encryption_and_Decryption)
 * **aad** - Additional authenticated data. Must be nullptr, if not used
@@ -64,6 +67,7 @@ QByteArray decryptAesCcm(QByteArray data, QByteArray key, QByteArray iv, QByteAr
 ```
 
 * **data** - Data that will be decrypted
+* **key** - AES key
 * **iv** - Initialization vector [(7 bytes)](https://wiki.openssl.org/index.php/EVP_Authenticated_Encryption_and_Decryption)
 * **tag** - Authorization tag [(12 bytes)](https://wiki.openssl.org/index.php/EVP_Authenticated_Encryption_and_Decryption)
 * **aad** - Additional authenticated data. Must be nullptr, if not used

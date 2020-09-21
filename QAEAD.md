@@ -1,6 +1,5 @@
 **Example:**
 ```cpp
-#include <QDebug>
 #include <QByteArray>
 
 #include "QAEAD.h"

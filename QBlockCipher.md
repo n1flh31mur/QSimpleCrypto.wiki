@@ -19,7 +19,7 @@ int main() {
 ### Detailed Description
 
 ```cpp
-QByteArray encryptAesBlockCipher(QByteArray data, QByteArray key, QByteArray iv, QByteArray password, QByteArray salt, const int& rounds, const EVP_CIPHER* cipher, const EVP_MD* md)
+QByteArray encryptAesBlockCipher(QByteArray data, QByteArray key, QByteArray iv = "", QByteArray password = "", QByteArray salt = "", const int& rounds = 14, const EVP_CIPHER* cipher = EVP_aes_256_cbc(), const EVP_MD* md = EVP_sha512())
 ```
 
 * **data** - Data that will be encrypted
@@ -36,7 +36,7 @@ Returns encrypted data
 #
 
 ```cpp
-QByteArray decryptAesBlockCipher(QByteArray data, QByteArray key, QByteArray iv, QByteArray password, QByteArray salt, const int& rounds, const EVP_CIPHER* cipher, const EVP_MD* md)
+QByteArray decryptAesBlockCipher(QByteArray data, QByteArray key, QByteArray iv = "", QByteArray password = "", QByteArray salt = "", const int& rounds = 14, const EVP_CIPHER* cipher = EVP_aes_256_cbc(), const EVP_MD* md = EVP_sha512())
 ```
 
 * **data** - Data that will be decrypted

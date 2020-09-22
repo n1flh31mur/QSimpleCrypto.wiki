@@ -47,7 +47,7 @@ void savePublicKey(RSA *rsa, const QByteArray& publicKeyFileName)
 #
 
 ```cpp
-void savePrivateKey(RSA* rsa, const QByteArray& privateKeyFileName, QByteArray password, const EVP_CIPHER* cipher)
+void savePrivateKey(RSA* rsa, const QByteArray& privateKeyFileName, QByteArray password = "", const EVP_CIPHER* cipher = nullptr)
 ```
 
 * **rsa** - **OpenSSL RSA**

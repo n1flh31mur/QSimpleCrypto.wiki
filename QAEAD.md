@@ -28,7 +28,7 @@ QByteArray encryptAesGcm(QByteArray data, QByteArray key, QByteArray iv, QByteAr
 * **aad** - Additional authenticated data. Must be **nullptr**, if not used
 * **cipher** - Can be used with **OpenSSL EVP_CIPHER (gcm) - 128, 192, 256**. Example: **EVP_aes_256_gcm()**
 
-Returns encrypted data
+Returns encrypted data or "", if error happened.
 
 #
 
@@ -42,7 +42,7 @@ QByteArray decryptAesGcm(QByteArray data, QByteArray key, QByteArray iv, QByteAr
 * **aad** - Additional authenticated data. Must be **nullptr**, if not used
 * **cipher** - Can be used with **OpenSSL EVP_CIPHER (gcm) - 128, 192, 256**. Example: **EVP_aes_256_gcm()**
 
-Returns decrypted data
+Returns decrypted data or "", if error happened.
 
 #
 
@@ -57,7 +57,7 @@ QByteArray encryptAesCcm(QByteArray data, QByteArray key, QByteArray iv, QByteAr
 * **aad** - Additional authenticated data. Must be nullptr, if not used
 * **cipher** - Can be used with **OpenSSL EVP_CIPHER (ccm) - 128, 192, 256**. Example: **EVP_aes_256_ccm()**
 
-Returns encrypted data
+Returns encrypted data or "", if error happened.
 
 #
 
@@ -72,4 +72,4 @@ QByteArray decryptAesCcm(QByteArray data, QByteArray key, QByteArray iv, QByteAr
 * **aad** - Additional authenticated data. Must be nullptr, if not used
 * **cipher** - Can be used with **OpenSSL EVP_CIPHER (ccm) - 128, 192, 256**. Example: **EVP_aes_256_ccm()**
 
-Returns decrypted data
+Returns decrypted data or "", if error happened.

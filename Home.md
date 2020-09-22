@@ -10,5 +10,5 @@ You can download [**OpenSSL**](https://www.openssl.org/source/) on:
 * [QAEAD](https://github.com/bru74lw1z4rd/QSimpleCrypto/wiki/QAEAD)
 * [QBlockCipher](https://github.com/bru74lw1z4rd/QSimpleCrypto/wiki/QBlockCipher)
 * [QRSA](https://github.com/bru74lw1z4rd/QSimpleCrypto/wiki/QRSA)
-* QX509
-* QX509Store
+* [QX509](https://github.com/bru74lw1z4rd/QSimpleCrypto/wiki/QX509)
+* [QX509Store](https://github.com/bru74lw1z4rd/QSimpleCrypto/wiki/QX509Store)

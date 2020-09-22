@@ -19,8 +19,8 @@ int main() {
     QByteArray encrypted = rsa.encrypt("Hello World!", rsaStructure, PUBLIC_ENCRYPT, RSA_PKCS1_PADDING);
     QByteArray decrypted = rsa..decrypt(encrypted, rsaStructure, PRIVATE_DECRYPT, RSA_PKCS1_PADDING);
 
-    EVP_PKEY_free(publicKey); /// Note: EVP_PKEY must be cleaned before RSA, in other case, app can crush
-    EVP_PKEY_free(privateKey); /// Note: EVP_PKEY must be cleaned before RSA, in other case, app can crush
+    EVP_PKEY_free(publicKey); 
+    EVP_PKEY_free(privateKey); 
     RSA_free(rsaStructure);
 }
 ```

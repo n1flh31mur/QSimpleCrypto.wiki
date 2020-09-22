@@ -1,8 +1,6 @@
 **Example:**
 ```cpp
 #include <QByteArray>
-#include <openssl/pem.h>
-#include <openssl/rsa.h>
 
 #include "QRSA.h"
 

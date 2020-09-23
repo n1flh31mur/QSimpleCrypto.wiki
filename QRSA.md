@@ -81,7 +81,7 @@ Returned value must be cleaned up with **'EVP_PKEY_free()'** to avoid memory lea
 #
 
 ```cpp
-QByteArray encrypt(QByteArray plainText, RSA* rsa, const int& encryptType = PUBLIC_ENCRYPT, const int& padding = RSA_PKCS1_PADDING)
+QByteArray encrypt(QByteArray plainText, RSA* rsa, const int& encryptType = PublicEncrypt, const int& padding = RSA_PKCS1_PADDING)
 ```
 
 * **plainText** - Text that must be encrypted
@@ -94,7 +94,7 @@ Returns **encrypted data** on success and **""*** on failure.
 #
 
 ```cpp
-QByteArray decrypt(QByteArray cipherText, RSA* rsa, const int& decryptType = PRIVATE_DECRYPT, const int& padding = RSA_PKCS1_PADDING)
+QByteArray decrypt(QByteArray cipherText, RSA* rsa, const int& decryptType = PrivateDecrypt, const int& padding = RSA_PKCS1_PADDING)
 ```
 
 * **cipherText** - Text that must be decrypted

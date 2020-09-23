@@ -2,29 +2,57 @@
 ```cpp
 #include <QByteArray>
 
-#include "QRSA.h"
+#include "QX509Store.h"
+#include "QX509.h"
 
 int main() {
-    QSimpleCrypto::QRSA rsa;
-    RSA* rsaStructure = rsa.generateRsaKeys(2048, RSA_F4);
+    /* Load CA certificate */
+    QSimpleCrypto::QX509 x509;
+    X509* caCertificate = x509_lib.loadCertificateFromFile("CAcert.pem");
 
-    rsa.savePublicKey(rsaStructure, "publicKey.pem");
-    rsa.savePrivateKey(rsaStructure, "privateKey.pem", "password", EVP_aes_256_cbc());
+    /* Initialize QX509Store */
+    QSimpleCrypto::QX509Store store;
+    X509_STORE* store = X509_STORE_new();
 
-    EVP_PKEY* publicKey = rsa.getPrivateKeyFromFile("publicKey.pem");
-    EVP_PKEY* privateKey = rsa.getPrivateKeyFromFile("privateKey.pem", "password");
+    /* Set up X509_STORE */
+    store.addLookup(store, X509_LOOKUP_file());
+    store.addCertificateToStore(store, x509);
+    store.setDepth(store, 0);
+    store.setFlag(store, X509_V_FLAG_CRL_CHECK);
+    store.setPurpose(store, X509_PURPOSE_ANY);
+    store.setTrust(store, X509_TRUST_SSL_SERVER);
+    store.setDefaultPaths(store);
 
-    QByteArray encrypted = rsa.encrypt("Hello World!", rsaStructure, PUBLIC_ENCRYPT, RSA_PKCS1_PADDING);
-    QByteArray decrypted = rsa..decrypt(encrypted, rsaStructure, PRIVATE_DECRYPT, RSA_PKCS1_PADDING);
+    /* Load certificate file */
+    QFile certFile("Path/To/File/CAcert.pem");
+    store.loadLocations(store, certFile);
 
-    EVP_PKEY_free(publicKey); 
-    EVP_PKEY_free(privateKey); 
-    RSA_free(rsaStructure);
+    /* Free memory */
+    X509_free(caCertificate);
+    X509_STORE_free(store);
 }
 ```
 
 ### Detailed Description
 
 ```cpp
-RSA* generateRsaKeys(const int& bits, const int& rsaBigNumber)
+bool addCertificateToStore(X509_STORE* store, X509* x509)
 ```
+
+* **store** - OpenSSL X509_STORE
+* **x509** - OpenSSL X509
+
+Returns **true** on success and **false** on failure.
+
+#
+
+```cpp
+bool addLookup(X509_STORE* store, X509_LOOKUP_METHOD* method)
+```
+
+* **store** - OpenSSL X509_STORE
+* **method** - OpenSSL X509_LOOKUP_METHOD. Example: X509_LOOKUP_file
+
+Returns **true** on success and **false** on failure.
+
+#

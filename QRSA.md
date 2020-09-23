@@ -50,7 +50,7 @@ void savePublicKey(RSA *rsa, const QByteArray& publicKeyFileName)
 void savePrivateKey(RSA* rsa, const QByteArray& privateKeyFileName, QByteArray password = "", const EVP_CIPHER* cipher = nullptr)
 ```
 
-* **rsa** - **OpenSSL RSA**
+* **rsa** - **OpenSSL RSA** structure
 * **privateKeyFileName** - Private key file name
 * **password** - Private key password
 * **cipher** - Can be used with **OpenSSL EVP_CIPHER (ecb, cbc, cfb, ofb, ctr) - 128, 192, 256**. Example: **EVP_aes_256_cbc()**
@@ -63,7 +63,7 @@ EVP_PKEY* getPublicKeyFromFile(const QByteArray& filePath)
 
 * **filePath** - File path to public key file
 
-Returns **OpenSSL EVP_PKEY structure** or **nullptr**, if error happened.
+Returns **OpenSSL EVP_PKEY** structure or **nullptr**, if error happened.
 Returned value must be cleaned up with **'EVP_PKEY_free()'** to avoid memory leak.
 
 #
@@ -75,7 +75,7 @@ EVP_PKEY* getPrivateKeyFromFile(const QByteArray& filePath, const QByteArray& pa
 * **filePath** - File path to private key file
 * **password** - Private key password
 
-Returns **OpenSSL EVP_PKEY structure** or **nullptr**, if error happened.
+Returns **OpenSSL EVP_PKEY** structure or **nullptr**, if error happened.
 Returned value must be cleaned up with **'EVP_PKEY_free()'** to avoid memory leak.
 
 #

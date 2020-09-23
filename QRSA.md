@@ -32,7 +32,7 @@ RSA* generateRsaKeys(const int& bits, const int& rsaBigNumber)
 * **bits** - **RSA** key size
 * **rsaBigNumber** - The exponent is an odd number, typically **3**, **17** or **65537**
 
-Returns **OpenSSL RSA structure** or **nullptr**, if error happened.
+Returns **OpenSSL RSA** structure or **nullptr**, if error happened.
 Returned value must be cleaned up with **'RSA_free()'** to avoid memory leak.
 
 #

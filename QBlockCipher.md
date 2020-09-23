@@ -41,7 +41,7 @@ QByteArray encryptAesBlockCipher(QByteArray data, QByteArray key, QByteArray iv 
 * **cipher** - Can be used with **OpenSSL EVP_CIPHER (ecb, cbc, cfb, ofb, ctr) - 128, 192, 256**. Example: **EVP_aes_256_cbc()**
 * **md** - Hash algroitm **(OpenSSL EVP_MD)**. Example: **EVP_sha512()**
 
-Returns encrypted data or "", if error happened.
+Returns **encrypted data** on success and **""** on failure.
 
 #
 
@@ -58,4 +58,4 @@ QByteArray decryptAesBlockCipher(QByteArray data, QByteArray key, QByteArray iv 
 * **cipher** - Can be used with **OpenSSL EVP_CIPHER (ecb, cbc, cfb, ofb, ctr) - 128, 192, 256**. Example: **EVP_aes_256_cbc()**
 * **md** - Hash algroitm **(OpenSSL EVP_MD)**. Example: **EVP_sha512()**
 
-Returns decrypted data or "", if error happened.
+Returns **decrypted data** on success and **""** on failure.

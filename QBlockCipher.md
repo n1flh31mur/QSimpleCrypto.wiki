@@ -7,8 +7,8 @@
 int main() {
     QSimpleCrypto::QBlockCipher blockCipher;
 
-    QByteArray key3 = "AABBCCEEFFGGHHKKLLMMNNOOPPRRSSTT";
-    QByteArray iv3 = "AABBCCEEFFGGHHKKLLMMNNOOPPRRSSTT";
+    QByteArray key = "AABBCCEEFFGGHHKKLLMMNNOOPPRRSSTT";
+    QByteArray iv = "AABBCCEEFFGGHHKKLLMMNNOOPPRRSSTT";
     QByteArray salt = blockCipher.generateRandomBytes(8);
 
     QByteArray encrypted = blockCipher.encryptAesBlockCipher("Hello World!", key, iv, "password", salt, 14, EVP_aes_256_cbc(), EVP_sha512());

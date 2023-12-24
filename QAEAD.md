@@ -21,10 +21,10 @@ int main() {
 ```cpp
 QByteArray encryptAesGcm(QByteArray data, QByteArray key, QByteArray iv, QByteArray* tag, QByteArray aad = "", const EVP_CIPHER* cipher = EVP_aes_256_gcm())
 ```
-* **data** - Data that will be encrypted
-* **key** - AES key
-* **iv** - Initialization vector
-* **tag** - Authorization tag
+* **data** - Data that will be encrypted.
+* **key** - AES key. Example: "AABBCCEEFFGGHHKKLLMMNNOOPPRRSSTT"
+* **iv** - Initialization vector. Example: "AABBCCEEFFGGHHKKLLMMNNOOPPRRSSTT"
+* **tag** - Authorization tag. Example: "AABBCCDDEEFF"
 * **aad** - Additional authenticated data. Must be **nullptr**, if not used
 * **cipher** - Can be used with **OpenSSL EVP_CIPHER (gcm) - 128, 192, 256**. Example: **EVP_aes_256_gcm()**
 
@@ -36,9 +36,9 @@ Returns **encrypted data** on success and **""** on failure.
 QByteArray decryptAesGcm(QByteArray data, QByteArray key, QByteArray iv, QByteArray* tag, QByteArray aad = "", const EVP_CIPHER* cipher = EVP_aes_256_gcm())
 ```
 * **data** - Data that will be decrypted
-* **key** - AES key
-* **iv** - Initialization vector
-* **tag** - Authorization tag
+* **key** - AES key. Example: "AABBCCEEFFGGHHKKLLMMNNOOPPRRSSTT"
+* **iv** - Initialization vector. Example: "AABBCCEEFFGGHHKKLLMMNNOOPPRRSSTT"
+* **tag** - Authorization tag. Example: "AABBCCDDEEFF"
 * **aad** - Additional authenticated data. Must be **nullptr**, if not used
 * **cipher** - Can be used with **OpenSSL EVP_CIPHER (gcm) - 128, 192, 256**. Example: **EVP_aes_256_gcm()**
 

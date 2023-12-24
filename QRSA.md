@@ -22,21 +22,29 @@ int main() {
         EVP_PKEY_free(privateKey); 
     }
 
-    EVP_PKEY_free(rsaS);
+    EVP_PKEY_free(rsa);
 }
 ```
 
 ### Detailed Description
 
 ```cpp
-RSA* generateRsaKeys(const int& bits, const int& rsaBigNumber)
+RSA* generateRsaKeys(quint32 bits, quint32 rsaBigNumber)
 ```
 
-* **bits** - **RSA** key size
+* **bits** - RSA key size. For example: 2048, 4096.
 * **rsaBigNumber** - The exponent is an odd number, typically **3**, **17** or **65537**
 
-Returns **OpenSSL RSA** on success and **nullptr** on failure.
-Returned value must be cleaned up with **'RSA_free()'** to avoid memory leak.
+\details In order to maintain adequate security level, the maximum number of permitted primes depends on modulus bit length:
+
+          <1024 | >=1024 | >=4096 | >=8192
+          ------+--------+--------+-------
+            2   |   3    |   4    |   5
+
+https://www.openssl.org/docs/manmaster/man3/RSA_generate_key_ex.html
+
+Returns 'OpenSSL EVP RSA structure' or 'nullptr', if error happened. 
+Returned value must be cleaned up with 'EVP_PKEY_free()' to avoid memory leak.
 
 #
 
@@ -44,19 +52,19 @@ Returned value must be cleaned up with **'RSA_free()'** to avoid memory leak.
 void savePublicKey(RSA *rsa, const QByteArray& publicKeyFileName)
 ```
 
-* **rsa** - **OpenSSL RSA** structure 
-* **publicKeyFileName** - Public key file name
+* **key** - RSA key. Must be provided with not null EVP_PKEY OpenSSL struct.
+* **filePath** -  Path and file name where the file will be saved. Example: "/root/ca.pem"
 
 #
 
 ```cpp
-void savePrivateKey(RSA* rsa, const QByteArray& privateKeyFileName, QByteArray password = "", const EVP_CIPHER* cipher = nullptr)
+void savePrivateKey(EVP_PKEY* key, const QByteArray& filePath, QByteArray password = "", const EVP_CIPHER* cipher = nullptr)
 ```
 
-* **rsa** - **OpenSSL RSA** structure
-* **privateKeyFileName** - Private key file name
-* **password** - Private key password
-* **cipher** - Can be used with **OpenSSL EVP_CIPHER (ecb, cbc, cfb, ofb, ctr) - 128, 192, 256**. Example: **EVP_aes_256_cbc()**
+* **key** - RSA key. Must be provided with not null EVP_PKEY OpenSSL struct.
+* **filePath** - Path and file name where the file will be saved. Example: "/root/ca.pem".
+* **password** - Private key password.
+* **cipher** - Can be used with **OpenSSL EVP_CIPHER (ecb, cbc, cfb, ofb, ctr) - 128, 192, 256**. Example: **EVP_aes_256_cbc()**.
 
 #
 
@@ -64,7 +72,7 @@ void savePrivateKey(RSA* rsa, const QByteArray& privateKeyFileName, QByteArray p
 EVP_PKEY* getPublicKeyFromFile(const QByteArray& filePath)
 ```
 
-* **filePath** - File path to public key file
+* **filePath** - File path to public key file.
 
 Returns **OpenSSL EVP_PKEY** on success and **nullptr** on failure.
 Returned value must be cleaned up with **'EVP_PKEY_free()'** to avoid memory leak.
@@ -75,7 +83,7 @@ Returned value must be cleaned up with **'EVP_PKEY_free()'** to avoid memory lea
 EVP_PKEY* getPrivateKeyFromFile(const QByteArray& filePath, const QByteArray& password = "")
 ```
 
-* **filePath** - File path to private key file
+* **filePath** -  File path to public key file.
 * **password** - Private key password
 
 Returns **OpenSSL EVP_PKEY** on success and **nullptr** on failure.
@@ -84,12 +92,11 @@ Returned value must be cleaned up with **'EVP_PKEY_free()'** to avoid memory lea
 #
 
 ```cpp
-QByteArray encrypt(QByteArray plainText, RSA* rsa, const int& encryptType = PublicEncrypt, const int& padding = RSA_PKCS1_PADDING)
+QByteArray encrypt(QByteArray plainText, RSA* rsa, const int& padding = RSA_PKCS1_PADDING)
 ```
 
 * **plainText** - Text that must be encrypted
-* **rsa** - **OpenSSL RSA** structure
-* **encryptType** - Public or private encrypt type. **(PUBLIC_ENCRYPT, PRIVATE_ENCRYPT)**
+* **key** - RSA key. Must be provided with not null EVP_PKEY OpenSSL struct.
 * **padding** - **OpenSSL RSA padding** can be used with: **'RSA_PKCS1_PADDING'**, **'RSA_NO_PADDING'** and etc
 
 Returns **encrypted data** on success and **""*** on failure.
@@ -97,12 +104,11 @@ Returns **encrypted data** on success and **""*** on failure.
 #
 
 ```cpp
-QByteArray decrypt(QByteArray cipherText, RSA* rsa, const int& decryptType = PrivateDecrypt, const int& padding = RSA_PKCS1_PADDING)
+QByteArray decrypt(QByteArray cipherText, RSA* rsa, const int& padding = RSA_PKCS1_PADDING)
 ```
 
 * **cipherText** - Text that must be decrypted
-* **rsa** - **OpenSSL RSA** structure
-* **decryptType** - Public or private decrypt type. **(PUBLIC_DECRYPT, PRIVATE_DECRYPT)**
+* **key** - RSA key. Must be provided with not null EVP_PKEY OpenSSL struct.
 * **padding** - **OpenSSL RSA padding** can be used with: **'RSA_PKCS1_PADDING'**, **'RSA_NO_PADDING'** and etc
 
 Returns **decrypted data** on success and **""*** on failure.

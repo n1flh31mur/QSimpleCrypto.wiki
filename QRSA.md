@@ -6,20 +6,23 @@
 
 int main() {
     QSimpleCrypto::QRsa rsa;
-    RSA* rsaStructure = rsa.generateRsaKeys(2048, RSA_F4);
+    
+    EVP_PKEY* key = rsa.generateRsaKeys(2048, 3);
+    if (key) {
+        rsa.savePublicKey(key, "publicKey.pem");
+        rsa.savePrivateKey(key, "privateKey.pem", "password", EVP_aes_256_cbc());
 
-    rsa.savePublicKey(rsaStructure, "publicKey.pem");
-    rsa.savePrivateKey(rsaStructure, "privateKey.pem", "password", EVP_aes_256_cbc());
+        EVP_PKEY* publicKey = rsa.getPublicKeyFromFile("publicKey.pem");
+        EVP_PKEY* privateKey = rsa.getPrivateKeyFromFile("privateKey.pem", "password");
 
-    EVP_PKEY* publicKey = rsa.getPublicKeyFromFile("publicKey.pem");
-    EVP_PKEY* privateKey = rsa.getPrivateKeyFromFile("privateKey.pem", "password");
+        QByteArray encrypted = rsa.encrypt("Hello World!", publicKey, RSA_PKCS1_PADDING);
+        QByteArray decrypted = rsa.decrypt(encrypted, privateKey, RSA_PKCS1_PADDING);
 
-    QByteArray encrypted = rsa.encrypt("Hello World!", rsaStructure, PublicEncrypt, RSA_PKCS1_PADDING);
-    QByteArray decrypted = rsa.decrypt(encrypted, rsaStructure, PrivateDecrypt, RSA_PKCS1_PADDING);
+        EVP_PKEY_free(publicKey); 
+        EVP_PKEY_free(privateKey); 
+    }
 
-    EVP_PKEY_free(publicKey); 
-    EVP_PKEY_free(privateKey); 
-    RSA_free(rsaStructure);
+    EVP_PKEY_free(rsaS);
 }
 ```
 

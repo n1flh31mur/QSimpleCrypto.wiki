@@ -33,10 +33,10 @@ QByteArray encryptAesBlockCipher(QByteArray data, QByteArray key, QByteArray iv 
 ```
 
 * **data** - Data that will be encrypted
-* **key** - AES key
-* **iv** - Initialization vector
+* **key** - AES key. Example: "AABBCCEEFFGGHHKKLLMMNNOOPPRRSSTT"
+* **iv** - Initialization vector. Example: "AABBCCEEFFGGHHKKLLMMNNOOPPRRSSTT"
 * **password** - Encryption password
-* **salt** - Random delta
+* **salt** - Random delta. Example: "qwerty123" or another random bytes generated with QSimpleCrypto::QBlockCipher::generateSalt.
 * **rounds** - Transformation rounds 
 * **cipher** - Can be used with **OpenSSL EVP_CIPHER (ecb, cbc, cfb, ofb, ctr) - 128, 192, 256**. Example: **EVP_aes_256_cbc()**
 * **md** - Hash algroitm **(OpenSSL EVP_MD)**. Example: **EVP_sha512()**
@@ -50,10 +50,10 @@ QByteArray decryptAesBlockCipher(QByteArray data, QByteArray key, QByteArray iv 
 ```
 
 * **data** - Data that will be decrypted
-* **key** - AES key
-* **iv** - Initialization vector
+* **key** - AES key. Example: "AABBCCEEFFGGHHKKLLMMNNOOPPRRSSTT"
+* **iv** - Initialization vector. Example: "AABBCCEEFFGGHHKKLLMMNNOOPPRRSSTT"
 * **password** - Decryption password
-* **salt** - Random delta
+* **salt** - Random delta. Example: "qwerty123" or another random bytes generated with QSimpleCrypto::QBlockCipher::generateSalt.
 * **rounds** - Transformation rounds 
 * **cipher** - Can be used with **OpenSSL EVP_CIPHER (ecb, cbc, cfb, ofb, ctr) - 128, 192, 256**. Example: **EVP_aes_256_cbc()**
 * **md** - Hash algroitm **(OpenSSL EVP_MD)**. Example: **EVP_sha512()**
